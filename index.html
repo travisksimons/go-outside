@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go Outside?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Location prompt (shown first) -->
+    <div id="location-prompt" class="overlay">
+      <div class="prompt-card">
+        <h1>Go Outside?</h1>
+        <p>Let's check the conditions where you are</p>
+        <button id="use-location-btn" class="btn primary">Use My Location</button>
+        <div class="divider"><span>or</span></div>
+        <form id="city-form">
+          <input type="text" id="city-input" placeholder="Enter city name" autocomplete="off">
+          <button type="submit" class="btn">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main scene container -->
+    <div id="scene" class="hidden">
+      <!-- Sky gradient background -->
+      <div id="sky"></div>
+
+      <!-- Celestial bodies -->
+      <div id="sun"></div>
+      <div id="moon"></div>
+
+      <!-- Weather overlays -->
+      <div id="clouds"></div>
+      <div id="rain"></div>
+
+      <!-- Atmospheric effects -->
+      <div id="haze"></div>
+      <div id="pollen-particles"></div>
+      <div id="uv-glare"></div>
+
+      <!-- Landscape -->
+      <div id="landscape">
+        <div id="hills-back"></div>
+        <div id="hills-front"></div>
+        <div id="trees"></div>
+      </div>
+
+      <!-- UI overlay -->
+      <div id="ui-overlay">
+        <button id="change-location" class="location-btn">
+          <span id="location-name">Austin, TX</span>
+          <span class="change-icon">✎</span>
+        </button>
+
+        <div id="verdict-container">
+          <div id="verdict">YES</div>
+          <div id="verdict-subtitle">Great day to be outside</div>
+        </div>
+
+        <div id="factors">
+          <div class="factor" data-factor="weather">
+            <span class="factor-label">Weather</span>
+            <span class="factor-status good">Good</span>
+          </div>
+          <div class="factor" data-factor="uv">
+            <span class="factor-label">UV</span>
+            <span class="factor-status good">Low</span>
+          </div>
+          <div class="factor" data-factor="air">
+            <span class="factor-label">Air</span>
+            <span class="factor-status good">Good</span>
+          </div>
+          <div class="factor" data-factor="pollen">
+            <span class="factor-label">Pollen</span>
+            <span class="factor-status good">Low</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

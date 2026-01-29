@@ -1,0 +1,603 @@
+/* Base reset and setup */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+#app {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Location Prompt Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(165deg, #2d3a4a 0%, #1a2633 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.prompt-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 3rem;
+  border-radius: 1rem;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.prompt-card h1 {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #2d3a4a;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.prompt-card p {
+  color: #666;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.btn {
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: #2d3a4a;
+  color: white;
+  width: 100%;
+}
+
+.btn.primary:hover {
+  background: #3d4a5a;
+}
+
+.btn.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: #999;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.divider span {
+  padding: 0 1rem;
+  font-size: 0.8rem;
+}
+
+#city-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#city-input {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+#city-input:focus {
+  outline: none;
+  border-color: #2d3a4a;
+}
+
+#city-form .btn {
+  background: #f5f5f5;
+  color: #333;
+}
+
+#city-form .btn:hover {
+  background: #eee;
+}
+
+/* Main Scene - intimate vertical window */
+#scene {
+  position: relative;
+  width: min(100%, 480px);
+  height: min(100%, 85vh);
+  max-height: 900px;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* Sky */
+#sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, #4a90d9, #87ceeb);
+  transition: background 3s ease;
+}
+
+/* Sun */
+#sun {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #fffde7 0%, #fff59d 30%, #ffca28 70%, #ff8f00 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 40px 15px rgba(255, 235, 59, 0.3),
+    0 0 80px 40px rgba(255, 152, 0, 0.15);
+  transition: opacity 2s ease, left 1s ease, top 1s ease;
+  transform: translate(-50%, -50%);
+}
+
+/* Moon */
+#moon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 35% 35%, #fafafa 0%, #e8e8e8 50%, #ccc 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px 8px rgba(255, 255, 255, 0.15),
+    inset -6px -6px 12px rgba(0, 0, 0, 0.08);
+  opacity: 0;
+  transition: opacity 2s ease, left 1s ease, top 1s ease;
+  transform: translate(-50%, -50%);
+}
+
+/* Clouds */
+#clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  opacity: 0.85;
+  animation: cloud-drift 60s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud {
+  width: 70px;
+  height: 28px;
+}
+
+.cloud::before {
+  width: 35px;
+  height: 35px;
+  top: -18px;
+  left: 10px;
+}
+
+.cloud::after {
+  width: 42px;
+  height: 42px;
+  top: -24px;
+  left: 28px;
+}
+
+.clouds.medium .cloud {
+  background: rgba(200, 200, 200, 0.9);
+}
+
+.clouds.dark .cloud {
+  background: rgba(120, 120, 120, 0.9);
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(calc(100% + 100px)); }
+}
+
+/* Rain */
+#rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.raindrop {
+  position: absolute;
+  width: 1.5px;
+  height: 18px;
+  background: linear-gradient(to bottom, transparent, rgba(180, 200, 220, 0.6));
+  animation: rain-fall 0.8s linear infinite;
+}
+
+.rain.medium .raindrop {
+  height: 22px;
+}
+
+.rain.heavy .raindrop {
+  height: 28px;
+}
+
+@keyframes rain-fall {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(100%); }
+}
+
+/* Haze (air quality) */
+#haze {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(160, 150, 140, 0.5);
+  opacity: 0;
+  transition: opacity 2s ease, background-color 2s ease;
+  pointer-events: none;
+}
+
+/* UV Glare */
+#uv-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 50% 10%, rgba(255, 250, 220, 0.5) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+
+/* Pollen Particles */
+#pollen-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.pollen-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, rgba(255, 230, 150, 0.8) 0%, rgba(220, 180, 80, 0.4) 100%);
+  border-radius: 50%;
+  animation: pollen-float 20s ease-in-out infinite;
+}
+
+@keyframes pollen-float {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.4;
+  }
+  25% {
+    transform: translate(20px, -15px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(40px, 8px);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(20px, 20px);
+    opacity: 0.6;
+  }
+}
+
+/* Landscape - taller, more intimate */
+#landscape {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+}
+
+#hills-back {
+  --hill-color: #4a7a4a;
+  position: absolute;
+  bottom: 0;
+  left: -20%;
+  right: -20%;
+  height: 75%;
+  background: var(--hill-color);
+  border-radius: 60% 70% 0 0;
+  transition: background-color 3s ease;
+}
+
+#hills-front {
+  --hill-color: #5a8a5a;
+  position: absolute;
+  bottom: 0;
+  left: -15%;
+  right: -15%;
+  height: 55%;
+  background: var(--hill-color);
+  border-radius: 55% 65% 0 0;
+  transition: background-color 3s ease;
+}
+
+/* Trees - taller, more prominent */
+#trees {
+  --tree-color: #3a6a3a;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Left tree - tall pine */
+#trees::before {
+  content: '';
+  position: absolute;
+  bottom: 25%;
+  left: 12%;
+  width: 0;
+  height: 0;
+  border-left: 28px solid transparent;
+  border-right: 28px solid transparent;
+  border-bottom: 140px solid var(--tree-color);
+  transition: border-bottom-color 3s ease;
+  filter: brightness(0.9);
+}
+
+/* Right tree - taller pine */
+#trees::after {
+  content: '';
+  position: absolute;
+  bottom: 20%;
+  right: 15%;
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 180px solid var(--tree-color);
+  transition: border-bottom-color 3s ease;
+}
+
+/* UI Overlay */
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  pointer-events: none;
+}
+
+#ui-overlay > * {
+  pointer-events: auto;
+}
+
+/* Location Button */
+.location-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.location-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.change-icon {
+  opacity: 0.4;
+  font-size: 0.7rem;
+}
+
+/* Verdict Display */
+#verdict-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 2rem;
+}
+
+#verdict {
+  font-size: clamp(3.5rem, 18vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+  transition: color 1s ease;
+}
+
+#verdict-subtitle {
+  font-size: clamp(0.85rem, 3vw, 1rem);
+  font-weight: 400;
+  margin-top: 0.25rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  opacity: 0.85;
+  transition: color 1s ease;
+}
+
+/* Verdict colors - subtle, natural */
+.verdict-yes #verdict,
+.verdict-yes #verdict-subtitle {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.verdict-maybe #verdict,
+.verdict-maybe #verdict-subtitle {
+  color: rgba(255, 250, 235, 0.95);
+}
+
+.verdict-no #verdict,
+.verdict-no #verdict-subtitle {
+  color: rgba(255, 235, 235, 0.95);
+}
+
+/* Factors Panel */
+#factors {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border-radius: 0.5rem;
+}
+
+.factor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.factor-label {
+  font-size: 0.65rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+.factor-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.factor-status.good {
+  color: #2e6b2e;
+  background: rgba(46, 107, 46, 0.12);
+}
+
+.factor-status.caution {
+  color: #b86e00;
+  background: rgba(184, 110, 0, 0.12);
+}
+
+.factor-status.bad {
+  color: #a02020;
+  background: rgba(160, 32, 32, 0.12);
+}
+
+/* Stars for night sky */
+#sky::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background-image:
+    radial-gradient(1px 1px at 10% 10%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 20% 25%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 30% 5%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 50% 15%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 60% 40%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 80% 30%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 15% 8%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 85% 12%, rgba(255,255,255,0.9), transparent);
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+#sky.night::before {
+  opacity: 1;
+}
+
+/* Responsive - mobile already looks good due to vertical design */
+@media (max-width: 500px) {
+  #scene {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .prompt-card {
+    border-radius: 0.75rem;
+    padding: 2rem;
+  }
+
+  #factors {
+    padding: 0.75rem;
+  }
+
+  .factor-label {
+    font-size: 0.6rem;
+  }
+
+  .factor-status {
+    font-size: 0.7rem;
+  }
+}
