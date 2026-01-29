@@ -1,339 +1,445 @@
-/* BRUTALIST - raw, functional, no polish */
+/* Base reset and setup */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+:root {
+  --bg-dark: #1c1917;
+  --bg-card: #f5f0e8;
+  --text-primary: #1c1917;
+  --text-muted: #78716c;
+  --accent: #a3a388;
+  --earth-green: #4a5d4a;
+  --earth-brown: #8b7355;
+  --earth-tan: #c4a77d;
+  --earth-sage: #9caa8c;
+}
+
 html, body {
   height: 100%;
-  font-family: monospace;
-  font-size: 14px;
-  background: #ccc;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  overflow: hidden;
+  background: var(--bg-dark);
 }
 
 #app {
   height: 100%;
   width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* LOCATION PROMPT */
+/* Location Prompt Overlay - Brutalist */
 .overlay {
-  height: 100%;
-  background: #ccc;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-dark);
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 100;
 }
 
 .prompt-card {
-  background: #fff;
-  padding: 40px;
-  border: 4px solid #000;
-  max-width: 500px;
-  width: 95%;
+  background: var(--bg-card);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  border: 3px solid var(--text-primary);
 }
 
 .prompt-card h1 {
-  font-size: 24px;
-  font-weight: normal;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  margin-bottom: 10px;
-  border-bottom: 2px solid #000;
-  padding-bottom: 10px;
 }
 
 .prompt-card p {
-  margin-bottom: 30px;
-  color: #666;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 .btn {
-  padding: 15px 20px;
-  border: 3px solid #000;
-  background: #fff;
-  font-family: monospace;
-  font-size: 14px;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--text-primary);
+  font-size: 0.8rem;
+  font-family: inherit;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.1s ease;
   text-transform: uppercase;
-}
-
-.btn:hover {
-  background: #000;
-  color: #fff;
+  letter-spacing: 0.05em;
 }
 
 .btn.primary {
-  background: #000;
-  color: #fff;
+  background: var(--text-primary);
+  color: var(--bg-card);
   width: 100%;
-  display: block;
 }
 
 .btn.primary:hover {
-  background: #333;
+  background: var(--earth-green);
+  border-color: var(--earth-green);
 }
 
-.btn:disabled {
+.btn.primary:disabled {
   opacity: 0.5;
-  cursor: wait;
+  cursor: not-allowed;
 }
 
 .divider {
-  text-align: center;
-  margin: 20px 0;
-  color: #999;
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: var(--text-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+.divider span {
+  padding: 0 1rem;
+  font-size: 0.7rem;
   text-transform: uppercase;
-  font-size: 12px;
+  letter-spacing: 0.1em;
 }
 
 #city-form {
   display: flex;
+  gap: 0;
 }
 
 #city-input {
   flex: 1;
-  padding: 15px;
-  border: 3px solid #000;
+  padding: 1rem;
+  border: 2px solid var(--text-primary);
   border-right: none;
-  font-family: monospace;
-  font-size: 14px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  background: white;
 }
 
 #city-input:focus {
   outline: none;
-  background: #ffe;
+  background: #fffef5;
 }
 
-/* MAIN SCENE */
+#city-form .btn {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-left: none;
+}
+
+#city-form .btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-card);
+}
+
+/* Main Scene - Brutalist window */
 #scene {
-  height: 100%;
-  width: 100%;
   position: relative;
+  width: min(100%, 420px);
+  height: min(100%, 90vh);
+  max-height: 800px;
   overflow: hidden;
+  border: 4px solid var(--text-primary);
+  background: var(--bg-card);
 }
 
-/* SKY */
+/* Sky - earthy tones */
 #sky {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: #87a889;
-  transition: background 2s;
+  background: linear-gradient(to bottom, #7d8c7d, #b5c4a8);
+  transition: background 3s ease;
 }
 
-/* SUN */
+/* Sun - simplified */
 #sun {
   position: absolute;
-  width: 60px;
-  height: 60px;
-  background: #f5e6a3;
-  border: 3px solid #000;
+  width: 40px;
+  height: 40px;
+  background: #f0e6c8;
   border-radius: 50%;
+  border: 3px solid var(--earth-tan);
+  transition: opacity 2s ease, left 1s ease, top 1s ease;
   transform: translate(-50%, -50%);
-  transition: all 1s;
 }
 
-/* MOON */
+/* Moon - simplified */
 #moon {
   position: absolute;
-  width: 50px;
-  height: 50px;
-  background: #ddd;
-  border: 3px solid #000;
+  width: 35px;
+  height: 35px;
+  background: #e8e4dc;
   border-radius: 50%;
+  border: 3px solid #a8a498;
   opacity: 0;
+  transition: opacity 2s ease, left 1s ease, top 1s ease;
   transform: translate(-50%, -50%);
-  transition: all 1s;
 }
 
-/* CLOUDS */
+/* Clouds - blocky */
 #clouds {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 40%;
+  height: 50%;
+  pointer-events: none;
   overflow: hidden;
 }
 
 .cloud {
   position: absolute;
-  background: #fff;
-  border: 2px solid #000;
-  width: 80px;
-  height: 30px;
-  animation: drift 60s linear infinite;
+  background: rgba(245, 240, 232, 0.8);
+  border: 2px solid rgba(0,0,0,0.1);
+  opacity: 0.9;
+  animation: cloud-drift 80s linear infinite;
 }
 
-.cloud::before {
-  content: '';
-  position: absolute;
-  background: #fff;
-  border: 2px solid #000;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  top: -25px;
-  left: 10px;
+.cloud {
+  width: 60px;
+  height: 25px;
+  border-radius: 4px;
 }
 
+.cloud::before,
 .cloud::after {
   content: '';
   position: absolute;
-  background: #fff;
-  border: 2px solid #000;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  top: -30px;
-  left: 30px;
+  background: inherit;
+  border: inherit;
+  border-radius: 4px;
 }
 
-.clouds.dark .cloud,
-.clouds.dark .cloud::before,
-.clouds.dark .cloud::after {
-  background: #888;
+.cloud::before {
+  width: 30px;
+  height: 30px;
+  top: -15px;
+  left: 8px;
 }
 
-@keyframes drift {
-  from { transform: translateX(-100px); }
-  to { transform: translateX(calc(100vw + 100px)); }
+.cloud::after {
+  width: 35px;
+  height: 35px;
+  top: -20px;
+  left: 22px;
 }
 
-/* RAIN */
+.clouds.medium .cloud {
+  background: rgba(180, 175, 165, 0.9);
+}
+
+.clouds.dark .cloud {
+  background: rgba(100, 95, 85, 0.9);
+}
+
+@keyframes cloud-drift {
+  from { transform: translateX(-80px); }
+  to { transform: translateX(calc(100% + 80px)); }
+}
+
+/* Rain - angular */
 #rain {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 
 .raindrop {
   position: absolute;
   width: 2px;
+  height: 15px;
+  background: rgba(120, 140, 130, 0.7);
+  animation: rain-fall 0.7s linear infinite;
+}
+
+.rain.medium .raindrop {
   height: 20px;
-  background: #456;
-  animation: fall 0.6s linear infinite;
 }
 
-@keyframes fall {
-  to { transform: translateY(100vh); }
+.rain.heavy .raindrop {
+  height: 25px;
 }
 
-/* HAZE */
+@keyframes rain-fall {
+  from { transform: translateY(-15px); }
+  to { transform: translateY(100%); }
+}
+
+/* Haze (air quality) - brownish */
 #haze {
   position: absolute;
-  inset: 0;
-  background: #876;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(139, 115, 85, 0.4);
   opacity: 0;
-  transition: opacity 2s;
+  transition: opacity 2s ease;
+  pointer-events: none;
 }
 
-/* UV GLARE */
+/* UV Glare - warm */
 #uv-glare {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 20%, rgba(255,255,200,0.5), transparent 50%);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 50% 10%, rgba(240, 230, 200, 0.5) 0%, transparent 50%);
   opacity: 0;
-  transition: opacity 2s;
+  transition: opacity 2s ease;
+  pointer-events: none;
 }
 
-/* POLLEN */
+/* Pollen Particles - subtle */
 #pollen-particles {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 
 .pollen-particle {
   position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #ca8;
+  width: 3px;
+  height: 3px;
+  background: rgba(196, 167, 125, 0.7);
   border-radius: 50%;
-  animation: float 20s infinite;
+  animation: pollen-float 25s ease-in-out infinite;
 }
 
-@keyframes float {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(30px, 20px); }
+@keyframes pollen-float {
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  25% { transform: translate(15px, -10px); opacity: 0.6; }
+  50% { transform: translate(30px, 5px); opacity: 0.2; }
+  75% { transform: translate(15px, 15px); opacity: 0.5; }
 }
 
-/* LANDSCAPE */
+/* Landscape - earthy, layered */
 #landscape {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 50%;
+  height: 55%;
 }
 
 #hills-back {
+  --hill-color: #5d6b52;
+  position: absolute;
+  bottom: 0;
+  left: -15%;
+  right: -15%;
+  height: 80%;
+  background: var(--hill-color);
+  border-radius: 40% 50% 0 0;
+  transition: background-color 3s ease;
+}
+
+#hills-front {
+  --hill-color: #6b7a5e;
   position: absolute;
   bottom: 0;
   left: -10%;
   right: -10%;
-  height: 80%;
-  background: #5a6b4a;
-  border-top: 3px solid #000;
-  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  height: 55%;
+  background: var(--hill-color);
+  border-radius: 45% 55% 0 0;
+  transition: background-color 3s ease;
 }
 
-#hills-front {
-  position: absolute;
-  bottom: 0;
-  left: -5%;
-  right: -5%;
-  height: 50%;
-  background: #6a7b5a;
-  border-top: 3px solid #000;
-  border-radius: 40% 60% 0 0 / 20% 20% 0 0;
-}
-
-/* TREES - simple blocky oaks */
+/* Oak Trees - organic silhouettes */
 #trees {
+  --tree-color: #3d4a38;
+  --trunk-color: #5c4a3a;
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   height: 100%;
+  pointer-events: none;
 }
 
+/* Left oak - smaller */
 #trees::before {
   content: '';
   position: absolute;
-  bottom: 25%;
-  left: 10%;
-  width: 80px;
-  height: 100px;
-  background: #3a4a2a;
-  border: 3px solid #000;
-  border-radius: 50% 50% 45% 55%;
+  bottom: 28%;
+  left: 8%;
+  width: 70px;
+  height: 90px;
+  background: var(--tree-color);
+  border-radius: 45% 55% 45% 55% / 60% 60% 40% 40%;
+  transition: background-color 3s ease;
+  box-shadow:
+    -15px 10px 0 -5px var(--tree-color),
+    15px 15px 0 -8px var(--tree-color),
+    -8px -10px 0 -3px var(--tree-color),
+    12px -5px 0 -6px var(--tree-color);
 }
 
+/* Right oak - larger */
 #trees::after {
   content: '';
   position: absolute;
-  bottom: 18%;
-  right: 12%;
-  width: 120px;
-  height: 140px;
-  background: #3a4a2a;
-  border: 3px solid #000;
-  border-radius: 45% 55% 50% 50%;
+  bottom: 22%;
+  right: 10%;
+  width: 100px;
+  height: 120px;
+  background: var(--tree-color);
+  border-radius: 50% 50% 45% 55% / 55% 60% 40% 45%;
+  transition: background-color 3s ease;
+  box-shadow:
+    -25px 15px 0 -8px var(--tree-color),
+    20px 20px 0 -10px var(--tree-color),
+    -12px -15px 0 -5px var(--tree-color),
+    18px -8px 0 -8px var(--tree-color),
+    -30px -5px 0 -12px var(--tree-color);
 }
 
-/* UI OVERLAY */
+/* UI Overlay */
 #ui-overlay {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  padding: 1rem;
   pointer-events: none;
 }
 
@@ -341,78 +447,97 @@ html, body {
   pointer-events: auto;
 }
 
-/* LOCATION BUTTON */
+/* Location Button - brutalist */
 .location-btn {
   align-self: flex-start;
-  padding: 10px 15px;
-  background: #fff;
-  border: 3px solid #000;
-  font-family: monospace;
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-card);
+  border: 2px solid var(--text-primary);
+  font-size: 0.7rem;
+  font-family: inherit;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.1s ease;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .location-btn:hover {
-  background: #000;
-  color: #fff;
+  background: var(--text-primary);
+  color: var(--bg-card);
 }
 
 .change-icon {
-  margin-left: 5px;
+  opacity: 0.5;
+  font-size: 0.6rem;
 }
 
-/* VERDICT */
+/* Verdict Display - bold brutalist */
 #verdict-container {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  padding-bottom: 1rem;
 }
 
 #verdict {
-  font-size: 120px;
-  font-weight: bold;
+  font-size: clamp(3rem, 20vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: #fff;
-  text-shadow:
-    4px 4px 0 #000,
-    -1px -1px 0 #000,
-    1px -1px 0 #000,
-    -1px 1px 0 #000;
-  line-height: 1;
+  transition: color 0.5s ease;
+  line-height: 0.9;
 }
 
 #verdict-subtitle {
-  font-size: 16px;
+  font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+  font-weight: 500;
+  margin-top: 0.5rem;
   text-transform: uppercase;
-  color: #fff;
-  background: #000;
-  padding: 5px 15px;
-  margin-top: 10px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  transition: color 0.5s ease;
 }
 
-.verdict-maybe #verdict {
-  color: #fea;
+/* Verdict colors - muted earth tones */
+.verdict-yes #verdict,
+.verdict-yes #verdict-subtitle {
+  color: var(--bg-card);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
 }
 
-.verdict-no #verdict {
-  color: #faa;
+.verdict-maybe #verdict,
+.verdict-maybe #verdict-subtitle {
+  color: #f0e6c8;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
 }
 
-/* FACTORS */
+.verdict-no #verdict,
+.verdict-no #verdict-subtitle {
+  color: #e8c8c8;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+/* Factors Panel - grid brutalist */
 #factors {
-  background: #fff;
-  border: 3px solid #000;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-card);
+  border: 2px solid var(--text-primary);
 }
 
 .factor {
-  flex: 1;
-  padding: 15px 10px;
-  text-align: center;
-  border-right: 3px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.4rem;
+  border-right: 2px solid var(--text-primary);
 }
 
 .factor:last-child {
@@ -420,67 +545,91 @@ html, body {
 }
 
 .factor-label {
-  display: block;
-  font-size: 10px;
+  font-size: 0.55rem;
+  color: var(--text-muted);
   text-transform: uppercase;
-  color: #666;
-  margin-bottom: 5px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
 
 .factor-status {
-  display: block;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.4rem;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .factor-status.good {
-  color: #060;
+  color: var(--earth-green);
+  background: rgba(74, 93, 74, 0.15);
 }
 
 .factor-status.caution {
-  color: #960;
+  color: var(--earth-brown);
+  background: rgba(139, 115, 85, 0.15);
 }
 
 .factor-status.bad {
-  color: #900;
+  color: #8b5a5a;
+  background: rgba(139, 90, 90, 0.15);
 }
 
-/* STARS */
+/* Stars for night sky - minimal */
 #sky::before {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
   background-image:
-    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
-    radial-gradient(2px 2px at 40% 20%, #fff, transparent),
-    radial-gradient(2px 2px at 60% 40%, #fff, transparent),
-    radial-gradient(2px 2px at 80% 25%, #fff, transparent),
-    radial-gradient(3px 3px at 30% 45%, #fff, transparent),
-    radial-gradient(3px 3px at 70% 35%, #fff, transparent);
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(240,235,220,0.8), transparent),
+    radial-gradient(1px 1px at 25% 8%, rgba(240,235,220,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 40% 25%, rgba(240,235,220,0.7), transparent),
+    radial-gradient(1px 1px at 55% 12%, rgba(240,235,220,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 70% 20%, rgba(240,235,220,0.8), transparent),
+    radial-gradient(1px 1px at 85% 10%, rgba(240,235,220,0.6), transparent),
+    radial-gradient(2px 2px at 15% 30%, rgba(240,235,220,0.9), transparent),
+    radial-gradient(2px 2px at 80% 28%, rgba(240,235,220,0.9), transparent);
   opacity: 0;
-  transition: opacity 2s;
+  transition: opacity 3s ease;
 }
 
 #sky.night::before {
   opacity: 1;
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-  #verdict {
-    font-size: 60px;
+/* Responsive */
+@media (max-width: 500px) {
+  #scene {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-top: 4px solid var(--text-primary);
+    border-bottom: 4px solid var(--text-primary);
+  }
+
+  .prompt-card {
+    border-width: 2px;
+    padding: 2rem;
+  }
+
+  #factors {
+    border-width: 2px;
   }
 
   .factor {
-    padding: 10px 5px;
+    padding: 0.5rem 0.3rem;
+    border-right-width: 1px;
   }
 
   .factor-label {
-    font-size: 8px;
+    font-size: 0.5rem;
   }
 
   .factor-status {
-    font-size: 10px;
+    font-size: 0.6rem;
   }
 }
