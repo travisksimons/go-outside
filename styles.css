@@ -5,11 +5,23 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg-dark: #1c1917;
+  --bg-card: #f5f0e8;
+  --text-primary: #1c1917;
+  --text-muted: #78716c;
+  --accent: #a3a388;
+  --earth-green: #4a5d4a;
+  --earth-brown: #8b7355;
+  --earth-tan: #c4a77d;
+  --earth-sage: #9caa8c;
+}
+
 html, body {
   height: 100%;
-  font-family: 'Georgia', serif;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
   overflow: hidden;
-  background: #1a1a2e;
+  background: var(--bg-dark);
 }
 
 #app {
@@ -25,14 +37,14 @@ html, body {
   display: none !important;
 }
 
-/* Location Prompt Overlay */
+/* Location Prompt Overlay - Brutalist */
 .overlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(165deg, #2d3a4a 0%, #1a2633 100%);
+  background: var(--bg-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,51 +52,55 @@ html, body {
 }
 
 .prompt-card {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 3rem;
-  border-radius: 1rem;
+  background: var(--bg-card);
+  padding: 2.5rem;
   text-align: center;
-  max-width: 360px;
+  max-width: 400px;
   width: 90%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  border: 3px solid var(--text-primary);
 }
 
 .prompt-card h1 {
-  font-size: 1.75rem;
-  font-weight: 400;
-  color: #2d3a4a;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 .prompt-card p {
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 2rem;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 .btn {
-  padding: 0.875rem 1.5rem;
-  border: none;
-  border-radius: 0.375rem;
-  font-size: 0.9rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--text-primary);
+  font-size: 0.8rem;
   font-family: inherit;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .btn.primary {
-  background: #2d3a4a;
-  color: white;
+  background: var(--text-primary);
+  color: var(--bg-card);
   width: 100%;
 }
 
 .btn.primary:hover {
-  background: #3d4a5a;
+  background: var(--earth-green);
+  border-color: var(--earth-green);
 }
 
 .btn.primary:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -92,103 +108,103 @@ html, body {
   display: flex;
   align-items: center;
   margin: 1.5rem 0;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .divider::before,
 .divider::after {
   content: '';
   flex: 1;
-  height: 1px;
-  background: #ddd;
+  height: 2px;
+  background: var(--text-primary);
 }
 
 .divider span {
   padding: 0 1rem;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 #city-form {
   display: flex;
-  gap: 0.5rem;
+  gap: 0;
 }
 
 #city-input {
   flex: 1;
-  padding: 0.875rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 0.375rem;
-  font-size: 0.9rem;
+  padding: 1rem;
+  border: 2px solid var(--text-primary);
+  border-right: none;
+  font-size: 0.8rem;
   font-family: inherit;
-  transition: border-color 0.2s;
+  background: white;
 }
 
 #city-input:focus {
   outline: none;
-  border-color: #2d3a4a;
+  background: #fffef5;
 }
 
 #city-form .btn {
-  background: #f5f5f5;
-  color: #333;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-left: none;
 }
 
 #city-form .btn:hover {
-  background: #eee;
+  background: var(--text-primary);
+  color: var(--bg-card);
 }
 
-/* Main Scene - intimate vertical window */
+/* Main Scene - Brutalist window */
 #scene {
   position: relative;
-  width: min(100%, 480px);
-  height: min(100%, 85vh);
-  max-height: 900px;
+  width: min(100%, 420px);
+  height: min(100%, 90vh);
+  max-height: 800px;
   overflow: hidden;
-  border-radius: 1rem;
-  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  border: 4px solid var(--text-primary);
+  background: var(--bg-card);
 }
 
-/* Sky */
+/* Sky - earthy tones */
 #sky {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(to bottom, #4a90d9, #87ceeb);
+  background: linear-gradient(to bottom, #7d8c7d, #b5c4a8);
   transition: background 3s ease;
 }
 
-/* Sun */
+/* Sun - simplified */
 #sun {
   position: absolute;
-  width: 50px;
-  height: 50px;
-  background: radial-gradient(circle, #fffde7 0%, #fff59d 30%, #ffca28 70%, #ff8f00 100%);
+  width: 40px;
+  height: 40px;
+  background: #f0e6c8;
   border-radius: 50%;
-  box-shadow:
-    0 0 40px 15px rgba(255, 235, 59, 0.3),
-    0 0 80px 40px rgba(255, 152, 0, 0.15);
+  border: 3px solid var(--earth-tan);
   transition: opacity 2s ease, left 1s ease, top 1s ease;
   transform: translate(-50%, -50%);
 }
 
-/* Moon */
+/* Moon - simplified */
 #moon {
   position: absolute;
-  width: 40px;
-  height: 40px;
-  background: radial-gradient(circle at 35% 35%, #fafafa 0%, #e8e8e8 50%, #ccc 100%);
+  width: 35px;
+  height: 35px;
+  background: #e8e4dc;
   border-radius: 50%;
-  box-shadow:
-    0 0 20px 8px rgba(255, 255, 255, 0.15),
-    inset -6px -6px 12px rgba(0, 0, 0, 0.08);
+  border: 3px solid #a8a498;
   opacity: 0;
   transition: opacity 2s ease, left 1s ease, top 1s ease;
   transform: translate(-50%, -50%);
 }
 
-/* Clouds */
+/* Clouds - blocky */
 #clouds {
   position: absolute;
   top: 0;
@@ -201,10 +217,16 @@ html, body {
 
 .cloud {
   position: absolute;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
-  opacity: 0.85;
-  animation: cloud-drift 60s linear infinite;
+  background: rgba(245, 240, 232, 0.8);
+  border: 2px solid rgba(0,0,0,0.1);
+  opacity: 0.9;
+  animation: cloud-drift 80s linear infinite;
+}
+
+.cloud {
+  width: 60px;
+  height: 25px;
+  border-radius: 4px;
 }
 
 .cloud::before,
@@ -212,42 +234,38 @@ html, body {
   content: '';
   position: absolute;
   background: inherit;
-  border-radius: 50%;
-}
-
-.cloud {
-  width: 70px;
-  height: 28px;
+  border: inherit;
+  border-radius: 4px;
 }
 
 .cloud::before {
-  width: 35px;
-  height: 35px;
-  top: -18px;
-  left: 10px;
+  width: 30px;
+  height: 30px;
+  top: -15px;
+  left: 8px;
 }
 
 .cloud::after {
-  width: 42px;
-  height: 42px;
-  top: -24px;
-  left: 28px;
+  width: 35px;
+  height: 35px;
+  top: -20px;
+  left: 22px;
 }
 
 .clouds.medium .cloud {
-  background: rgba(200, 200, 200, 0.9);
+  background: rgba(180, 175, 165, 0.9);
 }
 
 .clouds.dark .cloud {
-  background: rgba(120, 120, 120, 0.9);
+  background: rgba(100, 95, 85, 0.9);
 }
 
 @keyframes cloud-drift {
-  from { transform: translateX(-100px); }
-  to { transform: translateX(calc(100% + 100px)); }
+  from { transform: translateX(-80px); }
+  to { transform: translateX(calc(100% + 80px)); }
 }
 
-/* Rain */
+/* Rain - angular */
 #rain {
   position: absolute;
   top: 0;
@@ -259,52 +277,52 @@ html, body {
 
 .raindrop {
   position: absolute;
-  width: 1.5px;
-  height: 18px;
-  background: linear-gradient(to bottom, transparent, rgba(180, 200, 220, 0.6));
-  animation: rain-fall 0.8s linear infinite;
+  width: 2px;
+  height: 15px;
+  background: rgba(120, 140, 130, 0.7);
+  animation: rain-fall 0.7s linear infinite;
 }
 
 .rain.medium .raindrop {
-  height: 22px;
+  height: 20px;
 }
 
 .rain.heavy .raindrop {
-  height: 28px;
+  height: 25px;
 }
 
 @keyframes rain-fall {
-  from { transform: translateY(-20px); }
+  from { transform: translateY(-15px); }
   to { transform: translateY(100%); }
 }
 
-/* Haze (air quality) */
+/* Haze (air quality) - brownish */
 #haze {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(160, 150, 140, 0.5);
+  background: rgba(139, 115, 85, 0.4);
   opacity: 0;
-  transition: opacity 2s ease, background-color 2s ease;
+  transition: opacity 2s ease;
   pointer-events: none;
 }
 
-/* UV Glare */
+/* UV Glare - warm */
 #uv-glare {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(ellipse at 50% 10%, rgba(255, 250, 220, 0.5) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 50% 10%, rgba(240, 230, 200, 0.5) 0%, transparent 50%);
   opacity: 0;
   transition: opacity 2s ease;
   pointer-events: none;
 }
 
-/* Pollen Particles */
+/* Pollen Particles - subtle */
 #pollen-particles {
   position: absolute;
   top: 0;
@@ -318,31 +336,19 @@ html, body {
   position: absolute;
   width: 3px;
   height: 3px;
-  background: radial-gradient(circle, rgba(255, 230, 150, 0.8) 0%, rgba(220, 180, 80, 0.4) 100%);
+  background: rgba(196, 167, 125, 0.7);
   border-radius: 50%;
-  animation: pollen-float 20s ease-in-out infinite;
+  animation: pollen-float 25s ease-in-out infinite;
 }
 
 @keyframes pollen-float {
-  0%, 100% {
-    transform: translate(0, 0);
-    opacity: 0.4;
-  }
-  25% {
-    transform: translate(20px, -15px);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translate(40px, 8px);
-    opacity: 0.3;
-  }
-  75% {
-    transform: translate(20px, 20px);
-    opacity: 0.6;
-  }
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  25% { transform: translate(15px, -10px); opacity: 0.6; }
+  50% { transform: translate(30px, 5px); opacity: 0.2; }
+  75% { transform: translate(15px, 15px); opacity: 0.5; }
 }
 
-/* Landscape - taller, more intimate */
+/* Landscape - earthy, layered */
 #landscape {
   position: absolute;
   bottom: 0;
@@ -352,32 +358,33 @@ html, body {
 }
 
 #hills-back {
-  --hill-color: #4a7a4a;
-  position: absolute;
-  bottom: 0;
-  left: -20%;
-  right: -20%;
-  height: 75%;
-  background: var(--hill-color);
-  border-radius: 60% 70% 0 0;
-  transition: background-color 3s ease;
-}
-
-#hills-front {
-  --hill-color: #5a8a5a;
+  --hill-color: #5d6b52;
   position: absolute;
   bottom: 0;
   left: -15%;
   right: -15%;
-  height: 55%;
+  height: 80%;
   background: var(--hill-color);
-  border-radius: 55% 65% 0 0;
+  border-radius: 40% 50% 0 0;
   transition: background-color 3s ease;
 }
 
-/* Trees - taller, more prominent */
+#hills-front {
+  --hill-color: #6b7a5e;
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  right: -10%;
+  height: 55%;
+  background: var(--hill-color);
+  border-radius: 45% 55% 0 0;
+  transition: background-color 3s ease;
+}
+
+/* Oak Trees - organic silhouettes */
 #trees {
-  --tree-color: #3a6a3a;
+  --tree-color: #3d4a38;
+  --trunk-color: #5c4a3a;
   position: absolute;
   bottom: 0;
   left: 0;
@@ -386,33 +393,41 @@ html, body {
   pointer-events: none;
 }
 
-/* Left tree - tall pine */
+/* Left oak - smaller */
 #trees::before {
   content: '';
   position: absolute;
-  bottom: 25%;
-  left: 12%;
-  width: 0;
-  height: 0;
-  border-left: 28px solid transparent;
-  border-right: 28px solid transparent;
-  border-bottom: 140px solid var(--tree-color);
-  transition: border-bottom-color 3s ease;
-  filter: brightness(0.9);
+  bottom: 28%;
+  left: 8%;
+  width: 70px;
+  height: 90px;
+  background: var(--tree-color);
+  border-radius: 45% 55% 45% 55% / 60% 60% 40% 40%;
+  transition: background-color 3s ease;
+  box-shadow:
+    -15px 10px 0 -5px var(--tree-color),
+    15px 15px 0 -8px var(--tree-color),
+    -8px -10px 0 -3px var(--tree-color),
+    12px -5px 0 -6px var(--tree-color);
 }
 
-/* Right tree - taller pine */
+/* Right oak - larger */
 #trees::after {
   content: '';
   position: absolute;
-  bottom: 20%;
-  right: 15%;
-  width: 0;
-  height: 0;
-  border-left: 35px solid transparent;
-  border-right: 35px solid transparent;
-  border-bottom: 180px solid var(--tree-color);
-  transition: border-bottom-color 3s ease;
+  bottom: 22%;
+  right: 10%;
+  width: 100px;
+  height: 120px;
+  background: var(--tree-color);
+  border-radius: 50% 50% 45% 55% / 55% 60% 40% 45%;
+  transition: background-color 3s ease;
+  box-shadow:
+    -25px 15px 0 -8px var(--tree-color),
+    20px 20px 0 -10px var(--tree-color),
+    -12px -15px 0 -5px var(--tree-color),
+    18px -8px 0 -8px var(--tree-color),
+    -30px -5px 0 -12px var(--tree-color);
 }
 
 /* UI Overlay */
@@ -424,7 +439,7 @@ html, body {
   bottom: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem;
+  padding: 1rem;
   pointer-events: none;
 }
 
@@ -432,33 +447,35 @@ html, body {
   pointer-events: auto;
 }
 
-/* Location Button */
+/* Location Button - brutalist */
 .location-btn {
   align-self: flex-start;
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 0.9rem;
-  background: rgba(255, 255, 255, 0.75);
-  border: none;
-  border-radius: 0.375rem;
-  font-size: 0.8rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-card);
+  border: 2px solid var(--text-primary);
+  font-size: 0.7rem;
   font-family: inherit;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  backdrop-filter: blur(8px);
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .location-btn:hover {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--text-primary);
+  color: var(--bg-card);
 }
 
 .change-icon {
-  opacity: 0.4;
-  font-size: 0.7rem;
+  opacity: 0.5;
+  font-size: 0.6rem;
 }
 
-/* Verdict Display */
+/* Verdict Display - bold brutalist */
 #verdict-container {
   flex: 1;
   display: flex;
@@ -466,90 +483,100 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-bottom: 2rem;
+  padding-bottom: 1rem;
 }
 
 #verdict {
-  font-size: clamp(3.5rem, 18vw, 6rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
-  transition: color 1s ease;
+  font-size: clamp(3rem, 20vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transition: color 0.5s ease;
+  line-height: 0.9;
 }
 
 #verdict-subtitle {
-  font-size: clamp(0.85rem, 3vw, 1rem);
-  font-weight: 400;
-  margin-top: 0.25rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  opacity: 0.85;
-  transition: color 1s ease;
+  font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+  font-weight: 500;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  transition: color 0.5s ease;
 }
 
-/* Verdict colors - subtle, natural */
+/* Verdict colors - muted earth tones */
 .verdict-yes #verdict,
 .verdict-yes #verdict-subtitle {
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--bg-card);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
 }
 
 .verdict-maybe #verdict,
 .verdict-maybe #verdict-subtitle {
-  color: rgba(255, 250, 235, 0.95);
+  color: #f0e6c8;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
 }
 
 .verdict-no #verdict,
 .verdict-no #verdict-subtitle {
-  color: rgba(255, 235, 235, 0.95);
+  color: #e8c8c8;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
 }
 
-/* Factors Panel */
+/* Factors Panel - grid brutalist */
 #factors {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.9rem 1rem;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  border-radius: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg-card);
+  border: 2px solid var(--text-primary);
 }
 
 .factor {
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 1;
+  padding: 0.6rem 0.4rem;
+  border-right: 2px solid var(--text-primary);
+}
+
+.factor:last-child {
+  border-right: none;
 }
 
 .factor-label {
-  font-size: 0.65rem;
-  color: #666;
+  font-size: 0.55rem;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.2rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
 }
 
 .factor-status {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .factor-status.good {
-  color: #2e6b2e;
-  background: rgba(46, 107, 46, 0.12);
+  color: var(--earth-green);
+  background: rgba(74, 93, 74, 0.15);
 }
 
 .factor-status.caution {
-  color: #b86e00;
-  background: rgba(184, 110, 0, 0.12);
+  color: var(--earth-brown);
+  background: rgba(139, 115, 85, 0.15);
 }
 
 .factor-status.bad {
-  color: #a02020;
-  background: rgba(160, 32, 32, 0.12);
+  color: #8b5a5a;
+  background: rgba(139, 90, 90, 0.15);
 }
 
-/* Stars for night sky */
+/* Stars for night sky - minimal */
 #sky::before {
   content: '';
   position: absolute;
@@ -558,16 +585,14 @@ html, body {
   right: 0;
   height: 50%;
   background-image:
-    radial-gradient(1px 1px at 10% 10%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 20% 25%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(1px 1px at 30% 5%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.5), transparent),
-    radial-gradient(1px 1px at 50% 15%, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1px 1px at 60% 40%, rgba(255,255,255,0.6), transparent),
-    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.7), transparent),
-    radial-gradient(1px 1px at 80% 30%, rgba(255,255,255,0.5), transparent),
-    radial-gradient(1.5px 1.5px at 15% 8%, rgba(255,255,255,0.9), transparent),
-    radial-gradient(1.5px 1.5px at 85% 12%, rgba(255,255,255,0.9), transparent);
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(240,235,220,0.8), transparent),
+    radial-gradient(1px 1px at 25% 8%, rgba(240,235,220,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 40% 25%, rgba(240,235,220,0.7), transparent),
+    radial-gradient(1px 1px at 55% 12%, rgba(240,235,220,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 70% 20%, rgba(240,235,220,0.8), transparent),
+    radial-gradient(1px 1px at 85% 10%, rgba(240,235,220,0.6), transparent),
+    radial-gradient(2px 2px at 15% 30%, rgba(240,235,220,0.9), transparent),
+    radial-gradient(2px 2px at 80% 28%, rgba(240,235,220,0.9), transparent);
   opacity: 0;
   transition: opacity 3s ease;
 }
@@ -576,28 +601,35 @@ html, body {
   opacity: 1;
 }
 
-/* Responsive - mobile already looks good due to vertical design */
+/* Responsive */
 @media (max-width: 500px) {
   #scene {
     width: 100%;
     height: 100%;
-    border-radius: 0;
+    border: none;
+    border-top: 4px solid var(--text-primary);
+    border-bottom: 4px solid var(--text-primary);
   }
 
   .prompt-card {
-    border-radius: 0.75rem;
+    border-width: 2px;
     padding: 2rem;
   }
 
   #factors {
-    padding: 0.75rem;
+    border-width: 2px;
+  }
+
+  .factor {
+    padding: 0.5rem 0.3rem;
+    border-right-width: 1px;
   }
 
   .factor-label {
-    font-size: 0.6rem;
+    font-size: 0.5rem;
   }
 
   .factor-status {
-    font-size: 0.7rem;
+    font-size: 0.6rem;
   }
 }
